@@ -88,3 +88,17 @@ def test_process_batch_fail(account_manager):
 
 ########## account_summary ##########
 def test_account_summary_success(account_manager):
+    assert account_manager.account_summary("HKD") == [("2", 20.0), ("1", 10.0)]
+
+
+def test_account_summary_fail(account_manager):
+    assert account_manager.account_summary("EUR") is False
+
+
+########## total_funds ##########
+def test_total_funds_success(account_manager):
+    assert account_manager.total_funds("HKD") == 30.0
+
+
+def test_total_funds_fail(account_manager):
+    assert account_manager.total_funds("EUR") is False
