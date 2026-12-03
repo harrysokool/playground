@@ -9,7 +9,7 @@ def account_manager():
     acc_manager.reg_acc(Account("1", "harry", 10.0, "HKD"))
     acc_manager.reg_acc(Account("2", "sam", 20.0, "HKD"))
     acc_manager.reg_acc(Account("3", "bosco", 15.0, "USD"))
-    acc_manager.reg_acc(Account("2", "tim", 30.0, "USD"))
+    acc_manager.reg_acc(Account("4", "tim", 30.0, "USD"))
     acc_manager.accounts["3"].active = False
     return acc_manager
 
@@ -26,7 +26,7 @@ def test_reg_acc_fail():
     assert acc_manager.reg_acc(Account("", "harry", 10.0, "HKD")) is False
     assert acc_manager.reg_acc(Account("1", "", 10.0, "HKD")) is False
     assert acc_manager.reg_acc(Account("1", "harry", -100, "HKD")) is False
-    assert acc_manager.reg_acc(Account("1", "harry", 100, "EUR")) is False
+    assert acc_manager.reg_acc(Account("1", "harry", 100, "GBP")) is False
 
 
 def test_reg_acc_fail_duplicate(account_manager):
@@ -71,8 +71,8 @@ def test_process_batch_success(account_manager):
     ]
 
     assert account_manager.process_batch(transfers)
-    assert account_manager.accounts["1"] == 5.0
-    assert account_manager.accounts["2"] == 25.0
+    assert account_manager.accounts["1"].balance == 5.0
+    assert account_manager.accounts["2"].balance == 25.0
 
 
 def test_process_batch_fail(account_manager):
@@ -82,8 +82,8 @@ def test_process_batch_fail(account_manager):
     ]
 
     assert account_manager.process_batch(transfers) is False
-    assert account_manager.accounts["1"] == 10.0
-    assert account_manager.accounts["2"] == 20.0
+    assert account_manager.accounts["1"].balance == 10.0
+    assert account_manager.accounts["2"].balance == 20.0
 
 
 ########## account_summary ##########
@@ -92,7 +92,7 @@ def test_account_summary_success(account_manager):
 
 
 def test_account_summary_fail(account_manager):
-    assert account_manager.account_summary("EUR") is False
+    assert account_manager.account_summary("GBP") is False
 
 
 ########## total_funds ##########
@@ -101,4 +101,4 @@ def test_total_funds_success(account_manager):
 
 
 def test_total_funds_fail(account_manager):
-    assert account_manager.total_funds("EUR") is False
+    assert account_manager.total_funds("GBP") is False

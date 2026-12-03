@@ -2,12 +2,9 @@ from dataclasses import dataclass
 import math
 import copy
 
-from datetime import datetime, date, timezone, timedelta
+from datetime import datetime, timezone, timedelta
 
 hkt = timezone(timedelta(hours=8), name="HKT")
-
-now = datetime.now()
-today = date.today()
 
 
 @dataclass
@@ -31,11 +28,19 @@ class AccountManager:
             return False
         if not isinstance(account.owner_name, str) or not account.owner_name.strip():
             return False
-        if isinstance(account.balance, bool) or not isinstance(account.balance, (int, float)) or account.balance < 0:
+        if (
+            isinstance(account.balance, bool)
+            or not isinstance(account.balance, (int, float))
+            or account.balance < 0
+        ):
             return False
         if not math.isfinite(account.balance):
             return False
-        if not isinstance(account.currency, str) or account.currency not in {"HKD", "USD", "EUR"}:
+        if not isinstance(account.currency, str) or account.currency not in {
+            "HKD",
+            "USD",
+            "EUR",
+        }:
             return False
         if account.account_id in self.accounts:
             return False
@@ -50,7 +55,11 @@ class AccountManager:
         return True
 
     def deposit_funds(self, account_id: str, amount: float) -> bool:
-        if isinstance(amount, bool) or not isinstance(account_id, str) or not isinstance(amount, (int, float)):
+        if (
+            isinstance(amount, bool)
+            or not isinstance(account_id, str)
+            or not isinstance(amount, (int, float))
+        ):
             return False
         if not math.isfinite(amount):
             return False
@@ -61,6 +70,7 @@ class AccountManager:
             return False
 
         account.balance += amount
+        self._log(account_id, "DEPOSIT", amount, None)
         return True
 
     def transfer(self, from_account_id: str, to_account_id: str, amount: float) -> bool:
@@ -72,10 +82,14 @@ class AccountManager:
             return False
         if from_account_id == to_account_id:
             return False
-        if isinstance(amount, bool) or not isinstance(amount, (int, float)) or amount <= 0:
+        if (
+            isinstance(amount, bool)
+            or not isinstance(amount, (int, float))
+            or amount <= 0
+        ):
             return False
         if not math.isfinite(amount):
-                    return False
+            return False
         account1: Account = self.accounts[from_account_id]
         account2: Account = self.accounts[to_account_id]
         if not account1.active or not account2.active:
@@ -86,7 +100,9 @@ class AccountManager:
             return False
 
         account1.balance -= amount
+        self._log(from_account_id, "TRANSFER_OUT", amount, to_account_id)
         account2.balance += amount
+        self._log(to_account_id, "TRANSFER_IN", amount, from_account_id)
         return True
 
     def process_batch(self, transfers: list[tuple[str, str, float]]) -> bool:
@@ -99,15 +115,13 @@ class AccountManager:
             if not isinstance(transfer, tuple) or len(transfer) != 3:
                 return False
 
-        backup = {}
-        for account_id in self.accounts:
-            account: Account = self.accounts[account_id]
-            backup[account_id] = copy.deepcopy(account)
+        backup = copy.deepcopy(self.accounts)
+        history_backup = copy.deepcopy(self.history)
 
         for from_account_id, to_account_id, amount in transfers:
             if not self.transfer(from_account_id, to_account_id, amount):
-                for account_id in backup:
-                    self.accounts[account_id] = backup[account_id]
+                self.accounts = backup
+                self.history = history_backup
                 return False
 
         return True
@@ -140,5 +154,20 @@ class AccountManager:
 
         return res
 
-    def _log(self, account_id: str, action: str, amt: float) -> None:
-        
+    def _log(
+        self, account_id: str, action: str, amt: float, related_account_id: str | None
+    ) -> None:
+        ts = datetime.now(hkt).isoformat(timespec="seconds")
+        record = f"{ts} | {action} | {amt:.2f}"
+
+        if related_account_id is not None:
+            record += f" | related account: {related_account_id}"
+
+        self.history.setdefault(account_id, []).append(record)
+
+    def transaction_history(self, account_id: str) -> list[str] | bool:
+        if not isinstance(account_id, str) or not account_id.strip():
+            return False
+        if account_id not in self.accounts:
+            return False
+        return self.history.get(account_id, []).copy()

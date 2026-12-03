@@ -1,3 +1,5 @@
 .vscode/
 .ai-coauthor-hooks/prepare-commit-msg
 .ai-coauthor-hooks/post-commit
+.venv
+.venv/*
