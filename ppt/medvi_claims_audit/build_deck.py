@@ -198,18 +198,16 @@ s.notes_slide.notes_text_frame.text = (
 # ---------------- 1. Background and Business Problem ----------------
 s = content_slide(
     "Background and Business Problem",
-    "Manual receipt testing takes significant effort, which limits how many receipts auditors can reasonably test.",
-    "Today, business auditors sample medical claim receipts according to the audit methodology. For each receipt they review "
-    "it, extract the relevant information, compare it with internal claims records and perform a series of audit tests. This "
-    "is repetitive manual work, and it limits how many receipts can reasonably be tested. Our objective with Medvi is to "
-    "automate receipt data extraction and selected audit tests. As an illustrative target only, subject to validation: where "
-    "we test 100 receipts manually today, Medvi assisted testing could cover 1,000, which is 10 times the coverage. These "
-    "figures are not an achieved result and not a confirmed audit sample size. The main value is not just saving time: it "
-    "lets auditors test significantly more receipts without a proportional increase in manual effort.")
+    "Each sampled receipt is tested by hand. This takes significant manual effort and limits audit testing coverage.",
+    "Today, business auditors select claim samples according to the audit methodology. Each sampled receipt needs manual "
+    "review, information extraction, comparison against claims records and multiple audit checks. This takes significant "
+    "manual effort and limits audit testing coverage. Our target is to test at least 10 times the sample size required by "
+    "the audit methodology. Medvi aims to achieve this through AI assisted receipt extraction and automated audit testing, "
+    "without a proportional increase in manual effort. This is a target, subject to validation, not an achieved result.")
 
-label(s, 1.95, "CURRENT MANUAL PROCESS  ·  FOR EACH SAMPLED RECEIPT")
+label(s, 1.95, "CURRENT PROCESS  ·  FOR EACH CLAIM SAMPLED UNDER THE AUDIT METHODOLOGY")
 steps = [("01", "Review the receipt"), ("02", "Extract relevant information"),
-         ("03", "Compare with internal claims records"), ("04", "Perform audit tests")]
+         ("03", "Compare with claims records"), ("04", "Perform multiple audit checks")]
 bw, gap = 2.79, 0.4
 for i, (n, t) in enumerate(steps):
     x = L + i * (bw + gap)
@@ -219,32 +217,26 @@ for i, (n, t) in enumerate(steps):
     if i < 3:
         chevron(s, x + bw + 0.13, 2.32 + 0.95 / 2 - 0.13)
 
-# illustrative comparison (left)
-label(s, 3.58, "ILLUSTRATIVE TARGET  ·  SUBJECT TO VALIDATION", w=6.5)
-b1 = box(s, L, 3.95, 2.75, 1.1, name="Current manual testing")
-box_text(b1, [[("100 receipts", {"bold": True, "size": 24})], [("Current manual testing", {"size": 13, "color": GREY})]])
-arrow_right(s, L + 2.75 + 0.12, 3.95 + 0.55 - 0.15, 0.4)
-b2 = box(s, L + 3.4, 3.95, 3.1, 1.1, fill=RED, line=None, name="Potential Medvi assisted testing")
-box_text(b2, [[("1,000 receipts", {"bold": True, "size": 24, "color": WHITE})],
-              [("Potential Medvi assisted testing", {"size": 13, "color": WHITE})]])
-text(s, L, 5.17, 6.5, 0.3, [[("Target: 10x audit testing coverage", {"bold": True, "size": 16, "color": RED})]])
-text(s, L, 5.48, 6.5, 0.25, "Illustrative only. Not an achieved result or a confirmed audit sample size.",
-     size=12, color=GREY)
+# target (left)
+label(s, 3.58, "OUR TARGET  ·  SUBJECT TO VALIDATION", w=6.5)
+tgt = box(s, L, 3.95, 6.5, 1.3, fill=RED, line=None, name="10x target")
+box_text(tgt, [[("At least 10x", {"bold": True, "size": 32, "color": WHITE})],
+               [("the sample size required by the audit methodology", {"size": 15, "color": WHITE})]],
+         align=PP_ALIGN.LEFT, pad=0.3)
+text(s, L, 5.42, 6.5, 0.5,
+     "Through AI assisted receipt extraction and automated audit testing, without a proportional increase in manual effort.",
+     size=14)
+text(s, L, 6.0, 6.5, 0.25, "Target only. Not an achieved result.", size=12, color=GREY)
 
 # benefits (right)
 bx0, bwid = 7.59, L + W - 7.59
 label(s, 3.58, "KEY BUSINESS BENEFITS", x=bx0, w=bwid)
 for i, t in enumerate(["Wider audit testing coverage",
                        "Reduced repetitive manual effort",
-                       "Better ability to identify potential exceptions across a larger population"]):
+                       "Improved identification of potential audit exceptions"]):
     y = 3.95 + i * 0.6
     rule(s, bx0, y, bwid)
     text(s, bx0, y + 0.1, bwid, 0.45, t, size=15, bold=True)
-
-val = box(s, L, 5.88, W, 0.5, fill=TINT, line=None, name="Main value")
-box_text(val, [[("Main value:  ", {"bold": True, "color": RED}),
-                ("auditors can test significantly more receipts without a proportional increase in manual effort.", {})]],
-         size=15, align=PP_ALIGN.LEFT, pad=0.25)
 
 # ---------------- 2. Why AI? ----------------
 s = content_slide(
@@ -380,7 +372,7 @@ prow = [
     ("Objective", "Develop and test Medvi", "Validate performance on actual receipt formats", "Support the 2027 Claims Audit"),
     ("Key activities", "Application development and functional testing", "Extraction accuracy validation and refinement", "Receipt extraction and audit testing"),
     ("Data protection", "No real customer information", "Sensitive information masked before use", "Approved data handling and masking controls"),
-    ("Approval needed", "Synthetic data only", "Data usage and security approval", "Security, privacy and business approval"),
+    ("Approval requirements", "No real customer data involved", "Data usage and security approval", "Security, privacy and business approval"),
     ("Expected outcome", "Working application", "Validated solution", "Operational audit support"),
 ]
 PH1_TINT = RGBColor(0xFB, 0xE7, 0xED)
@@ -439,11 +431,12 @@ s = content_slide(
     "These are planned testing activities, subject to data availability, validation and approval. Medvi turns receipts into "
     "structured data. We plan to use both platforms together, choosing the platform by the nature of each test. On AIA "
     "Databricks, data analytics tests use predefined business rules and comparisons with internal claims, customer and policy "
-    "records, for example data integrity, claimant details, policy coverage and duplicate receipts. Other checklist tests "
-    "such as claim payment recalculation and authority checking could follow. On Azure ML with Azure OpenAI, AI assisted "
-    "tests cover checks that need contextual understanding of medical information. AI only flags potential exceptions; it "
-    "does not make medical or audit conclusions. All potential exceptions go to business auditors, who review them and draw "
-    "the audit conclusions.")
+    "records: data integrity, claimant details, policy coverage and duplicate receipt detection. On Azure ML with Azure "
+    "OpenAI, AI assisted tests check whether the diagnosis is consistent with the patient's recorded sex, where relevant "
+    "information is available, and whether the treatment and prescribed medication are consistent with the diagnosis. "
+    "These tests only flag potential inconsistencies for further review, subject to appropriate medical guidance and "
+    "validation. Business auditors review potential exceptions and determine audit conclusions, with medical input where "
+    "necessary.")
 label(s, 1.95, "PLANNED  ·  SUBJECT TO DATA AVAILABILITY, VALIDATION AND APPROVAL")
 
 ry, rh = 2.38, 0.62
@@ -465,13 +458,12 @@ plats = [
      ["Data integrity: receipt details vs claims system records",
       "Claimant details: patient name vs insured person",
       "Policy coverage: treatment date within the coverage period",
-      "Duplicates: repeated receipt numbers or matching details"]),
+      "Duplicate receipts: repeated numbers or matching details"]),
     ("Azure ML and Azure OpenAI: AI Assisted Testing",
-     "Checks that need contextual understanding of medical information",
-     ["Is the treatment consistent with the diagnosis?",
-      "Is the prescribed medication consistent with the diagnosis?",
-      "Inconsistent diagnoses for the same person in a short period",
-      "Unusual medical descriptions or medical necessity concerns"]),
+     "Flags potential inconsistencies for further review, subject to medical guidance and validation",
+     ["Is the diagnosis consistent with the patient's recorded sex, where relevant information is available?",
+      "Is the treatment consistent with the diagnosis?",
+      "Is the prescribed medication consistent with the diagnosis?"]),
 ]
 centers = []
 for k, (h, sub, items) in enumerate(plats):
@@ -481,6 +473,7 @@ for k, (h, sub, items) in enumerate(plats):
     text(s, x + 0.2, py0 + 0.14, pW - 0.4, 0.3, h, size=14, bold=True, color=RED)
     text(s, x + 0.2, py0 + 0.45, pW - 0.4, 0.4, sub, size=12, color=GREY)
     bullets(s, x + 0.2, py0 + 0.98, pW - 0.4, pH - 1.03, items, size=13, space_after=3)
+
 
 # branch: structured data -> both platforms
 sx = 5.44 + 2.45 / 2
@@ -496,7 +489,7 @@ for cx in centers:
     line(s, cx, py0 + pH, cx, oy, arrow=True)
 out = box(s, L, oy, 11.3, 0.62, fill=TINT, line=None, name="Common outcome")
 box_text(out, [[("Potential audit exceptions for business auditor review and assessment", {"bold": True})],
-               [("AI flags items for review only. Business auditors draw the medical and audit conclusions.", {"color": GREY, "size": 13})]],
+               [("Business auditors review potential exceptions and determine audit conclusions, with medical input where necessary.", {"color": GREY, "size": 13})]],
          size=14, align=PP_ALIGN.LEFT, pad=0.25)
 
 
