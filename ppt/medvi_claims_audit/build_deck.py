@@ -348,7 +348,9 @@ s = content_slide(
 
 prow = [
     ("", "Phase 1 (Synthetic Receipts)", "Phase 2 (Limited Masked Data)", "Phase 3 (Actual Receipts)"),
-    ("Status", "Development and initial testing performed", "Planned", "Planned"),
+    ("Status and Target Timeline", "Current, December 2026. Development and initial testing performed",
+     "Target completion by end of December 2026, subject to approval",
+     "Target completion in January or February 2027, subject to approval"),
     ("Receipts used", "Synthetic receipts generated using AI", "Limited sample of actual medical receipts, with sensitive customer information masked", "Original medical receipts as application inputs"),
     ("Purpose", "Develop Medvi and test its functions", "Validate extraction accuracy and effectiveness on actual receipt formats", "Support the 2027 audit, Individual Life Claims: Risk and Control Validation over Minor Claims"),
     ("Approval requirements", "No real customer data involved", "Data usage and security approval", "Security, privacy and business approval"),
@@ -397,7 +399,7 @@ for i in range(len(prow)):
             tcPr.remove(fill)
             tcPr.append(fill)
 
-note = box(s, L, 5.95, 11.3, 0.5, fill=TINT, line=None, name="Data handling note")
+note = box(s, L, 6.12, 11.3, 0.5, fill=TINT, line=None, name="Data handling note")
 box_text(note, [[("Data protection:  ", {"bold": True, "color": RED}),
                  ("receipt images and PDFs are never sent to Azure OpenAI. Under the proposed workflow, "
                   "only approved masked OCR text would be sent.", {})]],
