@@ -481,6 +481,36 @@ set_ph_text(s, 11, "Thank you")
 set_ph_text(s, 1, "Questions and discussion")
 s.notes_slide.notes_text_frame.text = "Open for questions, then the live demonstration if not already shown."
 
+# ---------------- Appendix ----------------
+s = content_slide(
+    "Appendix: Questions for Discussion",
+    "Open questions for discussion. Neither approach has been approved.",
+    "Two open questions. First, at which phase are we required to complete the AI Assessment Form: Phase 1 with synthetic "
+    "receipts, Phase 2 with limited masked data, or Phase 3 with actual receipts? Second, can we use a local LLM within "
+    "the Azure ML environment to mask sensitive information before OCR text is sent to Azure OpenAI, as proposed in "
+    "Option B? The potential benefit is a simpler workflow, removing an extra data transfer round trip between Azure "
+    "Compute and the Internal Data Platform through SharePoint. Neither approach has been approved.")
+
+qy = 2.1
+rule(s, L, qy, W)
+text(s, L, qy + 0.2, W, 0.4, "1.  AI Assessment Requirements", size=16, bold=True, color=RED)
+text(s, L, qy + 0.65, W, 0.4,
+     "At which phase of the Medvi implementation are we required to complete the AI Assessment Form?", size=15)
+bullets(s, L + 0.3, qy + 1.1, W - 0.3, 1.0,
+        ["Phase 1 (Synthetic Receipts)", "Phase 2 (Limited Masked Data)", "Phase 3 (Actual Receipts)"],
+        size=15, space_after=4)
+
+qy2 = 4.35
+rule(s, L, qy2, W)
+text(s, L, qy2 + 0.2, W, 0.4, "2.  Local LLM for Data Masking", size=16, bold=True, color=RED)
+text(s, L, qy2 + 0.65, W, 0.6,
+     "Can we use a local LLM within the Azure ML environment to mask sensitive information before sending OCR text "
+     "to Azure OpenAI, as proposed in Option B?", size=15)
+text(s, L, qy2 + 1.35, W, 0.6,
+     [[("Potential benefit:  ", {"bold": True}),
+       ("simplify the workflow by eliminating an additional data transfer round trip between Azure Compute and the "
+        "Internal Data Platform through SharePoint.", {})]], size=15)
+
 # cover and thank-you layouts draw their own footer; stop the master's hidden duplicate footer drawing underneath
 for lay in (LAY_TITLE, LAY_THANKS):
     lay._element.set("showMasterSp", "0")
