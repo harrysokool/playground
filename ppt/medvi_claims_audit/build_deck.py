@@ -205,144 +205,96 @@ def content_slide(title, message, notes):
 # ---------------- Cover ----------------
 s = prs.slides.add_slide(LAY_TITLE)
 set_ph_text(s, 10, "Medvi: AI Use Case")
-set_ph_text(s, 1, "Medical receipt data extraction for the planned 2027 Claims Audit")
+sub = ph(s, 1)
+sub.left, sub.top, sub.width, sub.height = Inches(0.394), Inches(3.94), Inches(5.6), Inches(2.3)
+tf = sub.text_frame
+tf.word_wrap = True
+for i, (t_, sz, b_) in enumerate([("Supporting the 2027 Audit", 16, False),
+                                  ("Individual Life Claims: Risk and Control Validation over Minor Claims", 24, True),
+                                  ("AI assisted receipt verification and audit testing", 14, False)]):
+    p_ = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+    if i:
+        p_.space_before = Pt(10)
+    r_ = p_.add_run(); r_.text = t_; r_.font.size = Pt(sz); r_.font.bold = b_
 s.notes_slide.notes_text_frame.text = (
-    "Purpose: explain the business background, why AI is needed, how Medvi works, the phased "
-    "implementation approach and how Medvi can support audit testing. A live demonstration follows.")
+    "Medvi was developed specifically to support the upcoming 2027 audit, Individual Life Claims: Risk and Control "
+    "Validation over Minor Claims. The audit is the starting point; AI is the solution. Today we cover the audit "
+    "background, why AI is needed, the proposed process flows, the phased implementation and planned audit testing.")
 
-# ---------------- 1. Background and Business Problem ----------------
+# ---------------- 1. Audit Background and Business Need ----------------
 s = content_slide(
-    "Background and Business Problem",
-    "Medvi is being developed to support receipt verification in the upcoming 2027 Claims Audit.",
-    "As part of the upcoming 2027 Claims Audit, business auditors are required to sample medical claims and perform receipt "
-    "verification and other audit tests according to the audit methodology. Medvi is being developed to support this audit. "
-    "Today the process is manual: auditors select claim samples, obtain the corresponding medical receipts, review the "
-    "original receipts against the available claims and policy records, and perform the required audit checks. Receipt "
-    "verification takes significant manual effort, receipts contain unstructured information in many formats, and this "
-    "limits how many receipts can reasonably be tested. Our objective is to use AI to convert original receipts into "
-    "structured data, so that audit tests can be automated and coverage widened. This leads to the next slide: why AI is "
-    "needed.")
+    "Audit Background and Business Need",
+    "The upcoming audit created the business need for Medvi.",
+    "The starting point is the audit, not the technology. As part of the upcoming 2027 Individual Life Claims audit, "
+    "Risk and Control Validation over Minor Claims, business auditors will sample minor claims according to the audit "
+    "methodology and perform receipt verification and other audit tests. Today auditors manually review the corresponding "
+    "medical receipts and perform the required checks. This takes significant manual effort and limits the extent of "
+    "audit testing. To support this audit, we developed Medvi, which uses AI to extract receipt data so that audit testing "
+    "is more efficient and covers more.")
 
-label(s, 1.95, "2027 CLAIMS AUDIT  ·  CURRENT MANUAL PROCESS UNDER THE AUDIT METHODOLOGY")
-steps = [("01", "Select claim samples according to the audit methodology"),
-         ("02", "Obtain the corresponding medical receipts"),
-         ("03", "Manually review receipts against available claims and policy records"),
-         ("04", "Perform the required audit checks")]
-bw, gap = 2.79, 0.4
-for i, (n, t) in enumerate(steps):
-    x = L + i * (bw + gap)
-    box(s, x, 2.32, bw, 1.25, name=f"Step {n}")
-    text(s, x + 0.2, 2.42, bw - 0.4, 0.25, n, size=12, bold=True, color=RED)
-    text(s, x + 0.2, 2.68, bw - 0.4, 0.85, t, size=14, bold=True)
-    if i < 3:
-        chevron(s, x + bw + 0.13, 2.32 + 1.25 / 2 - 0.13)
 
-cw, cg = 3.85, 0.4
-cx = [L, L + cw + cg, L + 2 * (cw + cg)]
-cy = 3.95
-# challenges
-label(s, cy, "CURRENT CHALLENGES", x=cx[0], w=cw)
-bullets(s, cx[0], cy + 0.4, cw, 2.1,
-        ["Receipt verification requires significant manual effort",
-         "Medical receipts contain unstructured information in different formats",
-         "The manual process limits the number of receipts that can reasonably be tested"],
-        size=14, space_after=8)
-# objective
-label(s, cy, "OUR OBJECTIVE", x=cx[1], w=cw)
-obj = box(s, cx[1], cy + 0.4, cw, 1.95, fill=RED, line=None, name="Objective")
-box_text(obj, "Leverage AI to convert original medical receipts into structured data, enabling automated audit "
-              "testing and wider audit coverage.", size=15, bold=True, color=WHITE, align=PP_ALIGN.LEFT, pad=0.25)
-# benefits
-label(s, cy, "EXPECTED BUSINESS BENEFITS", x=cx[2], w=cw)
-for i, t in enumerate(["Reduce repetitive manual effort",
-                       "Expand audit testing coverage",
-                       "Improve identification of potential audit exceptions"]):
-    y = cy + 0.4 + i * 0.66
-    rule(s, cx[2], y, cw)
-    text(s, cx[2], y + 0.1, cw, 0.5, t, size=15, bold=True)
+def simple_flow(s, y, items, hi, h=0.75):
+    fw, fg = 2.79, 0.4
+    for i, t_ in enumerate(items):
+        x = L + i * (fw + fg)
+        b = box(s, x, y, fw, h, fill=RED if i == hi else WHITE, line=None if i == hi else MID, name=t_)
+        box_text(b, t_, size=14, bold=True, color=WHITE if i == hi else DARK)
+        if i < len(items) - 1:
+            chevron(s, x + fw + 0.13, y + h / 2 - 0.13)
+
+
+simple_flow(s, 2.1, ["Upcoming Claims Audit", "Manual Receipt Verification",
+                     "Limitations of Manual Testing", "Development of Medvi"], hi=3)
+
+secs = [("Audit Background",
+         "As part of the upcoming 2027 Individual Life Claims audit, business auditors will sample minor claims "
+         "according to the audit methodology and perform receipt verification and other audit tests."),
+        ("Current Challenge",
+         "Auditors manually review the corresponding medical receipts and perform the required checks. This requires "
+         "significant manual effort and limits the extent of audit testing."),
+        ("Our Solution",
+         "To support this audit, we developed Medvi to leverage AI for receipt data extraction, enabling more "
+         "efficient audit testing and wider testing coverage.")]
+sy, sh = 3.3, 1.02
+for i, (h_, body) in enumerate(secs):
+    y = sy + i * sh
+    rule(s, L, y, W)
+    text(s, L, y + 0.2, 2.9, 0.4, h_, size=16, bold=True, color=RED)
+    text(s, L + 3.1, y + 0.2, W - 3.1, 0.7, body, size=15)
 
 # ---------------- 2. Why AI? ----------------
 s = content_slide(
     "Why AI?",
-    "AI lets us obtain structured data directly from original receipts, as independent audit evidence.",
-    "Information in the claims system may have been entered by customers or other parties during claims submission and "
-    "processing. For audit purposes we need to verify it independently against the original source, the medical receipt. "
-    "This is about independent verification. It does not assume that claims data is wrong or that receipts are always "
-    "authentic. The difficulty is that receipts come in many different formats and layouts. Traditional OCR recognises the "
-    "text but does not reliably tell which text is the patient name, the date or the amount across formats. AI identifies "
-    "and extracts the relevant information into one consistent structure. The result is structured source data that "
-    "auditors can test against claims system records.")
+    "AI helps us obtain structured data directly from original medical receipts.",
+    "Two reasons. First, claims system information may have been entered by customers or other parties during claims "
+    "submission and processing. For audit purposes we need information directly from the original medical receipts, to "
+    "verify the claims system records independently rather than relying only on existing system data. Second, receipts "
+    "come in many formats and layouts. Traditional OCR recognises text but cannot reliably identify the relevant fields "
+    "across formats. AI uses the context of the receipt to extract the information into one consistent structure. "
+    "Original receipts are not assumed to be authentic and AI output is not assumed to be accurate: the extracted data "
+    "supports independent audit verification and remains subject to validation.")
 
-label(s, 1.95, "FROM SOURCE DOCUMENT TO INDEPENDENT AUDIT EVIDENCE")
-flow = ["Original medical receipts", "OCR and AI extraction", "Structured source data",
-        "Independent audit verification against claims system records"]
-fw, fg = 2.79, 0.4
-for i, t in enumerate(flow):
-    x = L + i * (fw + fg)
-    b = box(s, x, 2.32, fw, 0.8, fill=RED if i == 1 else WHITE, line=None if i == 1 else MID, name=t)
-    box_text(b, t, size=14, bold=True, color=WHITE if i == 1 else DARK)
-    if i < 3:
-        chevron(s, x + fw + 0.13, 2.32 + 0.8 / 2 - 0.13)
+simple_flow(s, 2.1, ["Original medical receipts", "OCR and AI extraction",
+                     "Structured receipt data", "Verification against claims system records"], hi=1)
 
-colw = (W - 0.45) / 2
-ly = 3.38
-label(s, ly, "WHY SOURCE DOCUMENTS MATTER", w=colw)
-bullets(s, L, ly + 0.4, colw, 1.9,
-        ["Claims system information may have been entered by customers or other parties during claims submission and processing",
-         "For audit purposes, we need to verify this information independently against the original medical receipts",
-         "Medical receipts provide source information that can be used to validate claims system records"],
-        size=14, space_after=4)
+colw = (W - 0.6) / 2
+cols = [("1.  Obtain data directly from source documents",
+         ["Claims system information may have been entered by customers or other parties during claims submission and processing.",
+          "For audit purposes, we need information directly from the original medical receipts to independently verify the "
+          "claims system records, rather than relying solely on existing system data."]),
+        ("2.  Overcome the limitations of traditional OCR",
+         ["Medical receipts come in many different formats and layouts.",
+          "Traditional OCR recognises text but cannot reliably identify the relevant fields across formats.",
+          "AI understands the context of receipt information and extracts it into a consistent, structured format for audit testing."])]
+for k, (h_, items) in enumerate(cols):
+    x = L + k * (colw + 0.6)
+    rule(s, x, 3.3, colw)
+    text(s, x, 3.5, colw, 0.4, h_, size=16, bold=True, color=RED)
+    text(s, x, 4.0, colw, 2.0, items, size=14, space_after=8)
 
-rx = L + colw + 0.45
-label(s, ly, "WHY AI IS NEEDED", x=rx, w=colw)
-arow = [("Receipt formats", "Many different formats and layouts make automated extraction challenging"),
-        ("Traditional OCR", "Recognises text, but does not reliably identify the meaning of each field across formats"),
-        ("AI", "Identifies and extracts relevant information into a consistent, structured format")]
-tbl_shape = s.shapes.add_table(len(arow), 2, Inches(rx), Inches(ly + 0.4), Inches(colw), Inches(0.55 * len(arow)))
-tbl_shape.name = "Why AI"
-tbl = tbl_shape.table
-style = tbl._tbl.tblPr.find(qn("a:tableStyleId"))
-if style is not None:
-    style.text = "{5940675A-B579-460E-94D1-54222C63F5DA}"  # No Style, Table Grid
-tbl.first_row = False
-tbl.horz_banding = False
-for j, wd in enumerate([1.75, colw - 1.75]):
-    tbl.columns[j].width = Inches(wd)
-for i, r in enumerate(arow):
-    tbl.rows[i].height = Inches(0.55)
-    for j, val in enumerate(r):
-        c = tbl.cell(i, j)
-        c.margin_left = c.margin_right = Inches(0.12)
-        c.margin_top = c.margin_bottom = Inches(0.05)
-        c.vertical_anchor = MSO_ANCHOR.MIDDLE
-        c.text_frame.text = ""
-        run = c.text_frame.paragraphs[0].add_run()
-        run.text = val
-        run.font.size = Pt(13)
-        ai = (i == 2)
-        run.font.bold = (j == 0) or ai
-        run.font.color.rgb = WHITE if (ai and j == 0) else (RED if ai else DARK)
-        c.fill.solid()
-        c.fill.fore_color.rgb = (RED if ai else TINT) if j == 0 else WHITE
-for i in range(len(arow)):
-    for j in range(2):
-        tcPr = tbl.cell(i, j)._tc.get_or_add_tcPr()
-        for tag in ("a:lnL", "a:lnR", "a:lnT", "a:lnB"):
-            ln = etree.SubElement(tcPr, qn(tag), w="9525")
-            sf = etree.SubElement(ln, qn("a:solidFill"))
-            etree.SubElement(sf, qn("a:srgbClr"), val="D6D8DA")
-        fill = tcPr.find(qn("a:solidFill"))
-        if fill is not None:
-            tcPr.remove(fill)
-            tcPr.append(fill)
-
-ey = 5.5
-label(s, ey, "EXAMPLES OF RECEIPT INFORMATION")
-ex = ["Patient name", "Medical practitioner name", "Treatment date", "Diagnosis", "Receipt amount"]
-ew, eg = 2.17, 0.2
-for i, t in enumerate(ex):
-    b = box(s, L + i * (ew + eg), ey + 0.38, ew, 0.5, fill=TINT, line=None, name=t)
-    box_text(b, t, size=14, bold=True)
+text(s, L, 6.05, W, 0.5,
+     "Examples: patient name, treatment date, diagnosis and receipt amount. Extracted data supports independent audit "
+     "verification and remains subject to validation.", size=13, color=GREY)
 
 
 # ---------------- 3 & 4. Process flows ----------------
@@ -390,7 +342,7 @@ s = content_slide(
     "planned: a limited sample of actual medical receipts with sensitive customer information masked, to validate extraction "
     "accuracy and effectiveness on actual receipt formats before any operational use. It needs data usage and security "
     "approval. Phase 3, actual receipts, is planned: original medical receipts as application inputs to support the 2027 "
-    "Claims Audit, subject to security, privacy and business approval. Original receipts being the input does not mean "
+    "audit, Individual Life Claims: Risk and Control Validation over Minor Claims, subject to security, privacy and business approval. Original receipts being the input does not mean "
     "unmasked information goes to Azure OpenAI. Receipt images and PDFs are never sent to Azure OpenAI; under the proposed "
     "workflow only approved masked OCR text would be sent.")
 
@@ -398,7 +350,7 @@ prow = [
     ("", "Phase 1 (Synthetic Receipts)", "Phase 2 (Limited Masked Data)", "Phase 3 (Actual Receipts)"),
     ("Status", "Development and initial testing performed", "Planned", "Planned"),
     ("Receipts used", "Synthetic receipts generated using AI", "Limited sample of actual medical receipts, with sensitive customer information masked", "Original medical receipts as application inputs"),
-    ("Purpose", "Develop Medvi and test its functions", "Validate extraction accuracy and effectiveness on actual receipt formats", "Support receipt extraction and audit testing for the 2027 Claims Audit"),
+    ("Purpose", "Develop Medvi and test its functions", "Validate extraction accuracy and effectiveness on actual receipt formats", "Support the 2027 audit, Individual Life Claims: Risk and Control Validation over Minor Claims"),
     ("Approval requirements", "No real customer data involved", "Data usage and security approval", "Security, privacy and business approval"),
     ("Expected outcome", "Working application", "Solution validated before operational use", "Operational audit support"),
 ]
@@ -475,8 +427,6 @@ for nm, x, w, f, c in nodes:
     box_text(b, nm, size=14, bold=True, color=c)
 line(s, L + 2.15, ry + rh / 2, 3.04, ry + rh / 2, arrow=True)
 line(s, 5.04, ry + rh / 2, 5.44, ry + rh / 2, arrow=True)
-text(s, 8.39, ry, L + W - 8.39, rh, "Both platforms will be used to perform different audit tests. They are not alternatives.",
-     size=13, color=GREY, anchor=MSO_ANCHOR.MIDDLE)
 
 py0, pH = 3.22, 2.72
 pW = (W - 0.35) / 2
