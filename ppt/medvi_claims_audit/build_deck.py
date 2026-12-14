@@ -198,39 +198,53 @@ s.notes_slide.notes_text_frame.text = (
 # ---------------- 1. Background and Business Problem ----------------
 s = content_slide(
     "Background and Business Problem",
-    "For the planned 2027 Claims Audit, auditors will sample medical claim receipts and perform a series of audit checks.",
-    "As part of the planned 2027 Claims Audit, business auditors need to sample medical claim receipts and perform a series "
-    "of audit checks. Today each receipt is reviewed by hand, the relevant information is extracted manually and then tested. "
-    "This is repetitive, time consuming and needs significant manual effort. We aim to use AI to automate the receipt data "
-    "extraction and support the audit testing that follows, so auditors can focus on exceptions and audit analysis.")
+    "Manual receipt testing takes significant effort, which limits how many receipts auditors can reasonably test.",
+    "Today, business auditors sample medical claim receipts according to the audit methodology. For each receipt they review "
+    "it, extract the relevant information, compare it with internal claims records and perform a series of audit tests. This "
+    "is repetitive manual work, and it limits how many receipts can reasonably be tested. Our objective with Medvi is to "
+    "automate receipt data extraction and selected audit tests. As an illustrative target only, subject to validation: where "
+    "we test 100 receipts manually today, Medvi assisted testing could cover 1,000, which is 10 times the coverage. These "
+    "figures are not an achieved result and not a confirmed audit sample size. The main value is not just saving time: it "
+    "lets auditors test significantly more receipts without a proportional increase in manual effort.")
 
-label(s, 2.2, "CURRENT PROCESS")
-steps = [("01", "Sample medical claim receipts"), ("02", "Manually review each receipt"),
-         ("03", "Extract relevant information by hand"), ("04", "Perform audit checks")]
+label(s, 1.95, "CURRENT MANUAL PROCESS  ·  FOR EACH SAMPLED RECEIPT")
+steps = [("01", "Review the receipt"), ("02", "Extract relevant information"),
+         ("03", "Compare with internal claims records"), ("04", "Perform audit tests")]
 bw, gap = 2.79, 0.4
 for i, (n, t) in enumerate(steps):
     x = L + i * (bw + gap)
-    box(s, x, 2.6, bw, 1.05, name=f"Step {n}")
-    text(s, x + 0.2, 2.74, bw - 0.4, 0.25, n, size=12, bold=True, color=RED)
-    text(s, x + 0.2, 3.02, bw - 0.4, 0.55, t, size=14, bold=True)
+    box(s, x, 2.32, bw, 0.95, name=f"Step {n}")
+    text(s, x + 0.2, 2.42, bw - 0.4, 0.25, n, size=12, bold=True, color=RED)
+    text(s, x + 0.2, 2.68, bw - 0.4, 0.55, t, size=14, bold=True)
     if i < 3:
-        chevron(s, x + bw + 0.13, 2.6 + 1.05 / 2 - 0.13)
+        chevron(s, x + bw + 0.13, 2.32 + 0.95 / 2 - 0.13)
 
-label(s, 3.85, "CHALLENGES")
-ch = [("Repetitive", "The same steps are repeated for every sampled receipt."),
-      ("Time consuming", "Each receipt is read and its details recorded by hand."),
-      ("Significant manual effort", "Effort grows with the number of receipts sampled.")]
-cw, cg = 3.85, 0.4
-for i, (h, d) in enumerate(ch):
-    x = L + i * (cw + cg)
-    rule(s, x, 4.22, cw)
-    text(s, x, 4.35, cw, 0.8, [[(h, {"bold": True, "size": 16})], [(d, {"size": 14, "color": GREY})]], space_after=4)
+# illustrative comparison (left)
+label(s, 3.58, "ILLUSTRATIVE TARGET  ·  SUBJECT TO VALIDATION", w=6.5)
+b1 = box(s, L, 3.95, 2.75, 1.1, name="Current manual testing")
+box_text(b1, [[("100 receipts", {"bold": True, "size": 24})], [("Current manual testing", {"size": 13, "color": GREY})]])
+arrow_right(s, L + 2.75 + 0.12, 3.95 + 0.55 - 0.15, 0.4)
+b2 = box(s, L + 3.4, 3.95, 3.1, 1.1, fill=RED, line=None, name="Potential Medvi assisted testing")
+box_text(b2, [[("1,000 receipts", {"bold": True, "size": 24, "color": WHITE})],
+              [("Potential Medvi assisted testing", {"size": 13, "color": WHITE})]])
+text(s, L, 5.17, 6.5, 0.3, [[("Target: 10x audit testing coverage", {"bold": True, "size": 16, "color": RED})]])
+text(s, L, 5.48, 6.5, 0.25, "Illustrative only. Not an achieved result or a confirmed audit sample size.",
+     size=12, color=GREY)
 
-aim = box(s, L, 5.45, W, 0.8, fill=TINT, line=None, name="Our aim")
-box_text(aim, [[("Our aim:  ", {"bold": True, "color": RED}),
-                ("use AI to automate receipt data extraction and support audit testing, reducing manual effort so auditors "
-                 "can spend more time reviewing exceptions and performing audit analysis.", {})]],
-         size=16, align=PP_ALIGN.LEFT, pad=0.25)
+# benefits (right)
+bx0, bwid = 7.59, L + W - 7.59
+label(s, 3.58, "KEY BUSINESS BENEFITS", x=bx0, w=bwid)
+for i, t in enumerate(["Wider audit testing coverage",
+                       "Reduced repetitive manual effort",
+                       "Better ability to identify potential exceptions across a larger population"]):
+    y = 3.95 + i * 0.6
+    rule(s, bx0, y, bwid)
+    text(s, bx0, y + 0.1, bwid, 0.45, t, size=15, bold=True)
+
+val = box(s, L, 5.88, W, 0.5, fill=TINT, line=None, name="Main value")
+box_text(val, [[("Main value:  ", {"bold": True, "color": RED}),
+                ("auditors can test significantly more receipts without a proportional increase in manual effort.", {})]],
+         size=15, align=PP_ALIGN.LEFT, pad=0.25)
 
 # ---------------- 2. Why AI? ----------------
 s = content_slide(
@@ -350,107 +364,141 @@ flow_slide(
 # ---------------- 5. Phased Implementation ----------------
 s = content_slide(
     "Phased Implementation Approach",
-    "A step-by-step approach: only Phase 1 has been performed. Real receipts will be used only once approved.",
-    "Phase 1 used fictional receipts generated with AI, so the application could be developed and tested without any customer "
-    "information. Phase 2 is planned: real receipts with sensitive customer information masked, to measure extraction on "
-    "actual formats and refine the application. Phase 3 is planned and subject to security, privacy and business approval: "
-    "processing actual claim receipts within the approved AIA environment to support the 2027 Claims Audit.")
+    "A controlled approach that starts with synthetic receipts. Real receipts will be used only after approval.",
+    "We are taking a controlled, phased approach. Phase 1 is the current phase: Medvi has been developed and initially tested "
+    "with fictional receipts generated using AI, so no real customer information was used. Phase 2 is planned: real receipts "
+    "with sensitive information masked before use, to validate performance on actual receipt formats. It needs data usage and "
+    "security approval. Phase 3 is planned: original, unmasked real receipts as inputs, to support the 2027 Claims Audit, "
+    "subject to security, privacy and business approval. Original receipts being the input does not mean unmasked "
+    "information goes to Azure OpenAI. Receipt images and PDFs are never sent to Azure OpenAI; under the proposed workflow "
+    "only approved masked OCR text is sent.")
 
-phases = [
-    ("PHASE 1", "Synthetic Receipts", "Development and initial testing performed", True,
-     ["Generate fictional medical receipts using AI",
-      "Develop and test receipt extraction and practitioner verification",
-      "Validate the application without using actual customer information"]),
-    ("PHASE 2", "Masked Real Receipts", "Planned", False,
-     ["Use real medical receipts with sensitive customer information masked",
-      "Evaluate extraction accuracy across actual receipt formats",
-      "Identify limitations and refine the application"]),
-    ("PHASE 3", "Real Receipts", "Planned, subject to security, privacy and business approval", False,
-     ["Process actual medical claim receipts within the approved AIA environment",
-      "Support the planned 2027 Claims Audit",
-      "Enable further audit testing and automation"]),
+prow = [
+    ("", "Phase 1  ·  Current", "Phase 2  ·  Planned", "Phase 3  ·  Planned"),
+    ("Status", "Development and initial testing performed", "Planned", "Planned"),
+    ("Receipts used", "Synthetic receipts generated using AI", "Real receipts, sensitive information masked", "Original, unmasked real receipts"),
+    ("Objective", "Develop and test Medvi", "Validate performance on actual receipt formats", "Support the 2027 Claims Audit"),
+    ("Key activities", "Application development and functional testing", "Extraction accuracy validation and refinement", "Receipt extraction and audit testing"),
+    ("Data protection", "No real customer information", "Sensitive information masked before use", "Approved data handling and masking controls"),
+    ("Approval needed", "Synthetic data only", "Data usage and security approval", "Security, privacy and business approval"),
+    ("Expected outcome", "Working application", "Validated solution", "Operational audit support"),
 ]
-pw, pg, py, phh = 3.75, 0.55, 2.2, 3.85
-for i, (tag, title, status, done, items) in enumerate(phases):
-    x = L + i * (pw + pg)
-    box(s, x, py, pw, phh, line=RED if done else MID, line_w=1.75 if done else 1.25, dash=not done, name=f"{tag.title()} box")
-    ix, iw = x + 0.25, pw - 0.5
-    text(s, ix, py + 0.22, iw, 0.25, tag, size=12, bold=True, color=RED if done else GREY)
-    text(s, ix, py + 0.5, iw, 0.35, title, size=18, bold=True)
-    pill = box(s, ix, py + 0.95, iw, 0.5, fill=RED if done else TINT, line=None, name=f"{tag.title()} status")
-    box_text(pill, [[("Status: ", {"bold": True}), (status, {})]], size=12,
-             color=WHITE if done else DARK, align=PP_ALIGN.LEFT, pad=0.12)
-    bullets(s, ix, py + 1.65, iw, 2.0, items, size=14, space_after=8)
-    if i < 2:
-        arrow_right(s, x + pw + 0.1, py + phh / 2 - 0.15, pg - 0.2)
+PH1_TINT = RGBColor(0xFB, 0xE7, 0xED)
+t_shape = s.shapes.add_table(len(prow), 4, Inches(L), Inches(1.95), Inches(W), Inches(0.42 * len(prow)))
+t_shape.name = "Phase comparison"
+t = t_shape.table
+st = t._tbl.tblPr.find(qn("a:tableStyleId"))
+if st is not None:
+    st.text = "{5940675A-B579-460E-94D1-54222C63F5DA}"
+t.first_row = True
+t.horz_banding = False
+for j, wd in enumerate([2.15, 3.4, 3.4, 3.4]):
+    t.columns[j].width = Inches(wd)
+for i, r in enumerate(prow):
+    t.rows[i].height = Inches(0.42)
+    for j, val in enumerate(r):
+        c = t.cell(i, j)
+        c.margin_left = c.margin_right = Inches(0.12)
+        c.margin_top = c.margin_bottom = Inches(0.04)
+        c.vertical_anchor = MSO_ANCHOR.MIDDLE
+        c.text_frame.text = ""
+        run = c.text_frame.paragraphs[0].add_run()
+        run.text = val
+        run.font.size = Pt(13)
+        c.fill.solid()
+        if i == 0:
+            run.font.bold = True
+            run.font.color.rgb = WHITE
+            c.fill.fore_color.rgb = {0: WHITE, 1: RED}.get(j, GREY)
+        else:
+            run.font.bold = (j == 0) or (i == 1 and j == 1)
+            run.font.color.rgb = RED if (i == 1 and j == 1) else DARK
+            c.fill.fore_color.rgb = TINT if j == 0 else (PH1_TINT if j == 1 else WHITE)
+for i in range(len(prow)):
+    for j in range(4):
+        tcPr = t.cell(i, j)._tc.get_or_add_tcPr()
+        for tag in ("a:lnL", "a:lnR", "a:lnT", "a:lnB"):
+            ln = etree.SubElement(tcPr, qn(tag), w="9525")
+            sf = etree.SubElement(ln, qn("a:solidFill"))
+            etree.SubElement(sf, qn("a:srgbClr"), val="D6D8DA")
+        fill = tcPr.find(qn("a:solidFill"))
+        if fill is not None:
+            tcPr.remove(fill)
+            tcPr.append(fill)
 
-leg = py + phh + 0.25
-box(s, L, leg + 0.05, 0.35, 0.2, line=RED, line_w=1.75, name="Legend performed")
-text(s, L + 0.45, leg, 2.5, 0.3, "Performed", size=12, color=GREY, anchor=MSO_ANCHOR.MIDDLE)
-box(s, L + 1.75, leg + 0.05, 0.35, 0.2, line=MID, line_w=1.25, dash=True, name="Legend planned")
-text(s, L + 2.2, leg, 2.5, 0.3, "Planned", size=12, color=GREY, anchor=MSO_ANCHOR.MIDDLE)
+note = box(s, L, 5.95, 11.3, 0.5, fill=TINT, line=None, name="Data handling note")
+box_text(note, [[("Phase 3 note:  ", {"bold": True, "color": RED}),
+                 ("original receipts are inputs only. Receipt images and PDFs are never sent to Azure OpenAI; "
+                  "only approved masked OCR text would be sent.", {})]],
+         size=13, align=PP_ALIGN.LEFT, pad=0.2)
 
-# ---------------- 6. Audit Testing Opportunities ----------------
+# ---------------- 6. Planned Audit Testing ----------------
 s = content_slide(
-    "Audit Testing Opportunities",
-    "Medvi converts unstructured medical receipts into structured data, creating a foundation for further audit automation.",
-    "Once receipts are in a structured format, there are two potential ways to test them. These are potential downstream "
-    "approaches and have not been fully implemented. Approach 1, data analytics testing: transfer the structured data to AIA "
-    "Databricks and run predefined business rules, suited to deterministic checks. Approach 2, AI powered testing: use AI on "
-    "the structured data for checks that need contextual understanding and are hard to write as fixed rules. In both cases, "
-    "potential exceptions go to business auditors for review and assessment.")
-label(s, 2.0, "POTENTIAL DOWNSTREAM TESTING APPROACHES  ·  NOT YET FULLY IMPLEMENTED")
+    "Planned Audit Testing Using Extracted Data",
+    "Structured receipt data from Medvi will support audit testing on both platforms, depending on the nature of each test.",
+    "These are planned testing activities, subject to data availability, validation and approval. Medvi turns receipts into "
+    "structured data. We plan to use both platforms together, choosing the platform by the nature of each test. On AIA "
+    "Databricks, data analytics tests use predefined business rules and comparisons with internal claims, customer and policy "
+    "records, for example data integrity, claimant details, policy coverage and duplicate receipts. Other checklist tests "
+    "such as claim payment recalculation and authority checking could follow. On Azure ML with Azure OpenAI, AI assisted "
+    "tests cover checks that need contextual understanding of medical information. AI only flags potential exceptions; it "
+    "does not make medical or audit conclusions. All potential exceptions go to business auditors, who review them and draw "
+    "the audit conclusions.")
+label(s, 1.95, "PLANNED  ·  SUBJECT TO DATA AVAILABILITY, VALIDATION AND APPROVAL")
 
-top, bot = 2.45, 6.55
-apH, apG = 1.85, 0.3
-a1y, a2y = top, top + apH + apG
-midY = top + (2 * apH + apG) / 2
-nodeH = 1.1
-ny = midY - nodeH / 2
+ry, rh = 2.38, 0.62
+nodes = [("Medical claim receipts", L, 2.15, WHITE, DARK), ("Medvi", 3.04, 2.0, RED, WHITE),
+         ("Structured receipt data", 5.44, 2.45, WHITE, DARK)]
+for nm, x, w, f, c in nodes:
+    b = box(s, x, ry, w, rh, fill=f, line=None if f == RED else MID, name=nm)
+    box_text(b, nm, size=14, bold=True, color=c)
+line(s, L + 2.15, ry + rh / 2, 3.04, ry + rh / 2, arrow=True)
+line(s, 5.04, ry + rh / 2, 5.44, ry + rh / 2, arrow=True)
+text(s, 8.39, ry, L + W - 8.39, rh, "Both platforms will be used together. Each test runs on the platform that suits it.",
+     size=13, color=GREY, anchor=MSO_ANCHOR.MIDDLE)
 
-# left chain
-chain = [("Medical claim receipts", L, 1.5, WHITE, DARK), ("Medvi", 2.34, 1.2, RED, WHITE), ("Structured receipt data", 3.89, 1.5, WHITE, DARK)]
-for t, x, w, f, c in chain:
-    b = box(s, x, ny, w, nodeH, fill=f, line=None if f == RED else MID, name=t)
-    box_text(b, t, size=14, bold=True, color=c)
-line(s, L + 1.5, midY, 2.34, midY, arrow=True)
-line(s, 3.54, midY, 3.89, midY, arrow=True)
-
-apX, apW = 5.79, 4.75
-approaches = [
-    ("Approach 1: Data Analytics Testing",
-     ["Transfer extracted data to AIA Databricks",
-      "Perform DA testing using predefined business rules",
-      "Identify exceptions for auditor review",
-      "Suited to checks using deterministic rules"]),
-    ("Approach 2: AI Powered Testing",
-     ["Use AI to perform audit checks on extracted data",
-      "Support testing that needs contextual understanding",
-      "Identify potential exceptions for auditor review",
-      "Suited to checks hard to express as fixed rules"]),
+py0, pH = 3.42, 2.15
+pW = (W - 0.35) / 2
+plats = [
+    ("AIA Databricks: Data Analytics Testing",
+     "Predefined rules and comparisons with internal claims, customer and policy records",
+     ["Data integrity: receipt details vs claims system records",
+      "Claimant details: patient name vs insured person",
+      "Policy coverage: treatment date within the coverage period",
+      "Duplicates: repeated receipt numbers or matching details"]),
+    ("Azure ML and Azure OpenAI: AI Assisted Testing",
+     "Checks that need contextual understanding of medical information",
+     ["Is the treatment consistent with the diagnosis?",
+      "Is the prescribed medication consistent with the diagnosis?",
+      "Inconsistent diagnoses for the same person in a short period",
+      "Unusual medical descriptions or medical necessity concerns"]),
 ]
-for (h, items), y in zip(approaches, (a1y, a2y)):
-    box(s, apX, y, apW, apH, line=MID, dash=True, name=h)
-    text(s, apX + 0.2, y + 0.14, apW - 0.4, 0.3, h, size=14, bold=True, color=RED)
-    bullets(s, apX + 0.2, y + 0.48, apW - 0.4, apH - 0.55, items, size=13, space_after=3)
+centers = []
+for k, (h, sub, items) in enumerate(plats):
+    x = L + k * (pW + 0.35)
+    centers.append(x + pW / 2)
+    box(s, x, py0, pW, pH, name=h)
+    text(s, x + 0.2, py0 + 0.14, pW - 0.4, 0.3, h, size=14, bold=True, color=RED)
+    text(s, x + 0.2, py0 + 0.45, pW - 0.4, 0.4, sub, size=12, color=GREY)
+    bullets(s, x + 0.2, py0 + 0.98, pW - 0.4, pH - 1.03, items, size=13, space_after=3)
 
-# branch lines: structured data -> approaches
-bx1 = 5.39
-jx = bx1 + 0.2
-line(s, bx1, midY, jx, midY)
-line(s, jx, a1y + apH / 2, jx, a2y + apH / 2)
-line(s, jx, a1y + apH / 2, apX, a1y + apH / 2, arrow=True)
-line(s, jx, a2y + apH / 2, apX, a2y + apH / 2, arrow=True)
-# merge lines: approaches -> auditor review
-rx = apX + apW
-audX = 10.99
-mx = rx + 0.2
-line(s, rx, a1y + apH / 2, mx, a1y + apH / 2)
-line(s, rx, a2y + apH / 2, mx, a2y + apH / 2)
-line(s, mx, a1y + apH / 2, mx, a2y + apH / 2)
-line(s, mx, midY, audX, midY, arrow=True)
-aud = box(s, audX, midY - 0.75, L + W - audX, 1.5, fill=TINT, line=None, name="Auditor review")
-box_text(aud, [[("Business auditor", {"bold": True})], [("review and assessment", {"bold": True})]], size=14)
+# branch: structured data -> both platforms
+sx = 5.44 + 2.45 / 2
+by = ry + rh + 0.2
+line(s, sx, ry + rh, sx, by)
+line(s, centers[0], by, centers[1], by)
+for cx in centers:
+    line(s, cx, by, cx, py0, arrow=True)
+
+# merge: both platforms -> common outcome
+oy = py0 + pH + 0.3
+for cx in centers:
+    line(s, cx, py0 + pH, cx, oy, arrow=True)
+out = box(s, L, oy, 11.3, 0.62, fill=TINT, line=None, name="Common outcome")
+box_text(out, [[("Potential audit exceptions for business auditor review and assessment", {"bold": True})],
+               [("AI flags items for review only. Business auditors draw the medical and audit conclusions.", {"color": GREY, "size": 13})]],
+         size=14, align=PP_ALIGN.LEFT, pad=0.25)
+
 
 # ---------------- Thank you ----------------
 s = prs.slides.add_slide(LAY_THANKS)
@@ -458,6 +506,9 @@ set_ph_text(s, 11, "Thank you")
 set_ph_text(s, 1, "Questions and discussion")
 s.notes_slide.notes_text_frame.text = "Open for questions, then the live demonstration if not already shown."
 
+# cover and thank-you layouts draw their own footer; stop the master's hidden duplicate footer drawing underneath
+for lay in (LAY_TITLE, LAY_THANKS):
+    lay._element.set("showMasterSp", "0")
 for sl in prs.slides:
     for st in sl.shapes._spTree.iter(qn("p:style")):
         pass
